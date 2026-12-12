@@ -31,6 +31,15 @@ For those, the `java9+-without-jmods` profile runs [`src/build/ExtractJdk.java`]
 This profile can be removed once ProGuard falls back to `jrt:/` for missing jmods by itself
 ([Guardsquare/proguard#541](https://github.com/Guardsquare/proguard/pull/541)).
 
+### Tracking issues
+
+| Issue                                                                | Status                                    | Description                                                 |
+|----------------------------------------------------------------------|-------------------------------------------|-------------------------------------------------------------|
+| [Guardsquare/proguard#473](https://github.com/Guardsquare/proguard/issues/473) | Open                            | How to setup `libraryjars`, if jmods are missing            |
+| [Guardsquare/proguard#538](https://github.com/Guardsquare/proguard/issues/538) | Closed (duplicate of #473)      | Can't read `jmods/java.base.jmod` on Eclipse Temurin 25     |
+| [Guardsquare/proguard#504](https://github.com/Guardsquare/proguard/pull/504)   | Closed (superseded by #541)     | POC: Use `jrt:/` file system as fallback for missing jmods  |
+| [Guardsquare/proguard#541](https://github.com/Guardsquare/proguard/pull/541)   | Merged 2026-11-19, not released yet (latest: 7.10.0) | Use `jrt:/` file system as fallback for missing jmods |
+
 ## Build with Docker
 
 [`docker.maven.sh`](docker.maven.sh) runs Maven in an [official Maven image](https://hub.docker.com/_/maven) of the
