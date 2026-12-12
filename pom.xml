@@ -52,13 +52,15 @@
     <maven.compiler.testTarget>${maven.compiler.testSource}</maven.compiler.testTarget>
     <maven.compiler.testRelease>${maven.compiler.release}</maven.compiler.testRelease>
     <!-- https://central.sonatype.com/artifact/com.guardsquare/proguard-base/versions -->
-<!--    <version.proguard-base>7.8.0</version.proguard-base>-->
     <version.proguard-base>7.10.0</version.proguard-base>
     <!-- https://central.sonatype.com/artifact/com.guardsquare/proguard-core/versions -->
-<!--    <version.proguard-core>9.2.0</version.proguard-core>-->
     <version.proguard-core>9.4.1</version.proguard-core>
   </properties>
 
+  <!--
+    Not applied to plugin dependencies; the proguard-maven-plugin dependencies below use the same properties.
+    Kept so the versions are listed (and checked by versions:display-dependency-updates) in one place.
+  -->
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -78,9 +80,28 @@
     <pluginManagement>
       <plugins>
         <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-enforcer-plugin</artifactId>
+          <version>3.7.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>exec-maven-plugin</artifactId>
+          <version>3.8.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>tidy-maven-plugin</artifactId>
+          <version>1.5.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>versions-maven-plugin</artifactId>
+          <version>2.26.0</version>
+        </plugin>
+        <plugin>
           <groupId>com.github.wvengen</groupId>
           <artifactId>proguard-maven-plugin</artifactId>
-          <!--          <version>2.4.0</version>-->
           <!-- https://central.sonatype.com/artifact/com.github.wvengen/proguard-maven-plugin/versions -->
           <version>2.7.0</version>
           <configuration>
@@ -125,7 +146,6 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
-        <version>3.7.0</version>
         <executions>
           <execution>
             <id>enforce-dependency-convergence</id>
@@ -170,12 +190,10 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>tidy-maven-plugin</artifactId>
-        <version>1.5.1</version>
       </plugin>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>versions-maven-plugin</artifactId>
-        <version>2.26.0</version>
       </plugin>
     </plugins>
   </build>
@@ -246,7 +264,6 @@
           <plugin>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>exec-maven-plugin</artifactId>
-            <version>3.8.0</version>
             <executions>
               <execution>
                 <id>extract-jdk</id>
